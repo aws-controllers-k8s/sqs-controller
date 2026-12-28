@@ -133,6 +133,9 @@ class TestQueue:
         latest_attrs = sqsqueue.get_attributes(queue_url)
         assert 'DelaySeconds' in latest_attrs
         assert latest_attrs['DelaySeconds'] == "0"
+        assert latest_attrs['KmsDataKeyReusePeriodSeconds'] == "300"
+        assert 'kmsDataKeyReusePeriodSeconds' not in cr['spec']
+        condition.assert_synced(ref)
 
         # Test updating one of the attributes...
         new_delay = "10"

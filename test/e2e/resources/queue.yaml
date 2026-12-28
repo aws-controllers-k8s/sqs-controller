@@ -5,5 +5,6 @@ metadata:
 spec:
   queueName: $QUEUE_NAME
   delaySeconds: "0"
+  kmsMasterKeyID: alias/aws/sqs
   tags:
     key1: val1
